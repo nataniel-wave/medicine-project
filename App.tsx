@@ -1,20 +1,21 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import  {useFonts } from 'expo-font'
+import Router from './src/router';
 
 export default function App() {
+
+  const [fontLoaded] = useFonts({
+   'Lexend-Regular': require('./assets/fonts/Lexend-Regular.ttf'),
+   'Lexend-Medium': require('./assets/fonts/Lexend-Medium.ttf'),
+   'Lexend-Bold': require('./assets/fonts/Lexend-Bold.ttf'),
+  })
+
+
+  if (!fontLoaded) return null
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Router/>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
